@@ -1,0 +1,111 @@
+{
+  "reportVersion": 1,
+  "generatedAt": "2026-11-30T19:19:44.460Z",
+  "syntheticOnly": true,
+  "networkClientsUsed": false,
+  "overallPassed": true,
+  "packs": [
+    {
+      "packId": "pack-complete",
+      "displayName": "Copper Kettle Fabrication",
+      "synthetic": true,
+      "expectedStatus": "ready",
+      "status": "ready",
+      "expectedSatisfiedApplicableCount": 3,
+      "satisfiedApplicableCount": 3,
+      "expectedTotalApplicableCount": 3,
+      "totalApplicableCount": 3,
+      "actualOutcomes": [
+        {
+          "ruleKey": "completed-application",
+          "outcome": "satisfied",
+          "reason": "Required document is present."
+        },
+        {
+          "ruleKey": "requested-loss-runs",
+          "outcome": "satisfied",
+          "reason": "Required document is present."
+        },
+        {
+          "ruleKey": "property-schedule",
+          "outcome": "satisfied",
+          "reason": "Required document is present."
+        }
+      ],
+      "blockingReasons": [],
+      "ruleMismatches": [],
+      "resultMismatches": [],
+      "provenanceGaps": [],
+      "passed": true
+    },
+    {
+      "packId": "pack-missing-documents",
+      "displayName": "Fern & Finch Workshop",
+      "synthetic": true,
+      "expectedStatus": "needs_follow_up",
+      "status": "needs_follow_up",
+      "expectedSatisfiedApplicableCount": 1,
+      "satisfiedApplicableCount": 1,
+      "expectedTotalApplicableCount": 3,
+      "totalApplicableCount": 3,
+      "actualOutcomes": [
+        {
+          "ruleKey": "completed-application",
+          "outcome": "satisfied",
+          "reason": "Required document is present."
+        },
+        {
+          "ruleKey": "requested-loss-runs",
+          "outcome": "missing",
+          "reason": "Required document is missing: loss_runs."
+        },
+        {
+          "ruleKey": "property-schedule",
+          "outcome": "missing",
+          "reason": "Required document is missing: property_schedule."
+        }
+      ],
+      "blockingReasons": [],
+      "ruleMismatches": [],
+      "resultMismatches": [],
+      "provenanceGaps": [],
+      "passed": true
+    },
+    {
+      "packId": "pack-conflicting-facts",
+      "displayName": "Mosaic Industrial Arts",
+      "synthetic": true,
+      "expectedStatus": "needs_follow_up",
+      "status": "needs_follow_up",
+      "expectedSatisfiedApplicableCount": 3,
+      "satisfiedApplicableCount": 3,
+      "expectedTotalApplicableCount": 3,
+      "totalApplicableCount": 3,
+      "actualOutcomes": [
+        {
+          "ruleKey": "completed-application",
+          "outcome": "satisfied",
+          "reason": "Required document is present."
+        },
+        {
+          "ruleKey": "requested-loss-runs",
+          "outcome": "satisfied",
+          "reason": "Required document is present."
+        },
+        {
+          "ruleKey": "property-schedule",
+          "outcome": "satisfied",
+          "reason": "Required document is present."
+        }
+      ],
+      "blockingReasons": [
+        "Unresolved required-field conflict: annual_payroll",
+        "Unresolved required-field conflict: legal_business_name"
+      ],
+      "ruleMismatches": [],
+      "resultMismatches": [],
+      "provenanceGaps": [],
+      "passed": true
+    }
+  ]
+}

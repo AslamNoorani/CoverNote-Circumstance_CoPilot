@@ -1,0 +1,7 @@
+Synthetic demo data. Fabricated example only.
+
+Page 1
+Property schedule for Copper Kettle Fabrication Ltd.
+11 Example Foundry Road, Sampleton, Ontario: fabrication shop.
+22 Fictional Mill Lane, Sampleton, Ontario: storage building.
+33 Demonstration Way, Sampleton, Ontario: workshop.

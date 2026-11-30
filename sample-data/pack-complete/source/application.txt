@@ -1,0 +1,11 @@
+Synthetic demo data. Fabricated example only.
+
+Page 1
+Legal business name: Copper Kettle Fabrication Ltd.
+Annual payroll: $184,000
+
+Page 2
+Prior insurance or claims history: Yes.
+Market request: Five years of loss runs.
+Property locations: Three.
+Property schedule request by market: No; schedule applicability follows from multiple locations.

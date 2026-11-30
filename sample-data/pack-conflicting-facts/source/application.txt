@@ -1,0 +1,10 @@
+Synthetic demo data. Fabricated example only.
+
+Page 1
+Legal business name: Mosaic Industrial Arts Ltd.
+Annual payroll: $184,000
+
+Page 2
+Prior insurance or claims history: Yes.
+Market request: Five years of loss runs.
+Property locations: Two.

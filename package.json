@@ -1,0 +1,38 @@
+{
+  "name": "covernote-circumstance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first commercial insurance submission workbench",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test:unit": "vitest run tests/rules tests/storage tests/security tests/documents tests/extraction tests/evaluation",
+    "test:e2e": "electron-vite build && vitest run tests/e2e/electron-smoke.test.ts --reporter=dot",
+    "evaluate:packs": "tsc --target ES2022 --module commonjs --moduleResolution node --esModuleInterop --skipLibCheck --strict --outDir out/evaluation-report scripts/evaluate-packs.ts app/evaluation/pack-report.ts app/rules/completeness.ts && node out/evaluation-report/scripts/evaluate-packs.js",
+    "test": "npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "@playwright/test": "1.65.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "26.6.11",
+    "electron": "45.5.0",
+    "electron-vite": "6.0.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@tesseract.js-data/eng": "1.0.0",
+    "ajv": "8.20.0",
+    "better-sqlite3": "^13.2.0",
+    "csv-parse": "7.0.3",
+    "mammoth": "1.13.0",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0"
+  }
+}

@@ -1,0 +1,11 @@
+Synthetic demo data. Fabricated example only.
+
+Page 1
+Legal business name: Fern & Finch Workshop Ltd.
+Annual payroll: $96,500
+
+Page 2
+Prior insurance or claims history: Yes.
+Market request: Five years of loss runs.
+Property locations: Two.
+Required attachments absent from this pack: loss runs and property schedule.

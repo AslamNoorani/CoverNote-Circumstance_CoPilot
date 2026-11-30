@@ -1,0 +1,43 @@
+# Starter examples approved 2026-11-29; not a ranked list or verified appetite guide.
+# Confirm broker access, province, class appetite, and product availability before operational use.
+carriers:
+  - id: aviva-canada
+    name: Aviva Canada
+    lines:
+      - property
+      - commercial_auto
+    line_support_status: broker_selection_not_verified
+    special_rules: []
+    contact_channel: not_configured
+  - id: intact-insurance
+    name: Intact Insurance
+    lines:
+      - property
+      - commercial_auto
+    line_support_status: broker_selection_not_verified
+    special_rules: []
+    contact_channel: not_configured
+  - id: wawanesa
+    name: Wawanesa
+    lines:
+      - property
+      - commercial_auto
+    line_support_status: broker_selection_not_verified
+    special_rules: []
+    contact_channel: not_configured
+  - id: definity-insurance
+    name: Definity Insurance (formerly Economical; Travelers Canada transition)
+    lines:
+      - property
+      - commercial_auto
+    line_support_status: broker_selection_not_verified
+    special_rules: []
+    contact_channel: not_configured
+  - id: northbridge-insurance
+    name: Northbridge Insurance
+    lines:
+      - property
+      - commercial_auto
+    line_support_status: broker_selection_not_verified
+    special_rules: []
+    contact_channel: not_configured

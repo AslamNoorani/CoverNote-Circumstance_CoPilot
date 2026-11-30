@@ -1,0 +1,42 @@
+# Personalized settings for CoverNote & Circumstance. Change these through the agent, not by hand.
+platform_name: "CoverNote & Circumstance" # The app's name. Example: Submission Intake Copilot.
+user_name: Aslam # Name shown in onboarding and Settings. Example: Alex.
+brokerage_name: "Aslam & the Fine Print" # Optional brokerage display name. Example: North Shore Brokerage.
+location: Ontario, Canada # Example/location text only; never used in scoring. Example: Alberta, Canada.
+team_mode: solo # Starting workflow. Example: small_team.
+submission_owner_enabled: true # Keep an owner field available if the team grows. Example: false.
+
+lines_of_business:
+  - property # Requested line. Example: general_liability.
+  - commercial_auto # Requested line. Example: cyber.
+submission_mix: new_business # Current starting focus. Example: mix.
+language: English # App language. Example: French.
+
+workflow:
+  document_storage: app_managed_local_workspace # Keep working copies on this computer. Example: existing_folder.
+  carrier_reply_channels:
+    - email # Current reply channel. Example: carrier_portal.
+  inboxes:
+    outlook: available_not_connected # Connection entry point only in demo. Example: disabled.
+    gmail: available_not_connected # Connection entry point only in demo. Example: disabled.
+  future_inbox_access_mode: read_only # If implemented later, request read-only access.
+  client_followup_drafts: true # Draft a separate request to the client. Example: false.
+  feedback_rule_suggestions: require_human_approval # Never activate a suggested rule automatically. Example: manual_only.
+  quote_reminder_days: 7 # Remind after this many days. Example: 10.
+  dashboard_enabled: true # Show operations metrics. Example: false.
+
+model:
+  provider_selection: broker_selects_supported_provider # No provider or API key chosen yet. Example: openai.
+  integration_mode: tested_provider_adapters # Only explicitly supported and tested provider APIs are accepted.
+  api_key_configured: false # The actual secret must never be stored in this file. Example: true.
+  secret_storage: operating_system_secure_storage # Use the OS secure store. Example: operating_system_secure_storage.
+  demo_uses_live_model: false # Synthetic demo does not require external model processing.
+
+inbox_demo:
+  connection_cards:
+    - google # Show an optional connection entry point, but do not connect in the demo.
+    - outlook # Show an optional connection entry point, but do not connect in the demo.
+  live_oauth_enabled: false # No account connection during the synthetic demo.
+  future_access_mode: read_only # If later implemented, request read-only access.
+
+demo_data: synthetic_only # Use fabricated data before real client data. Example: synthetic_only.

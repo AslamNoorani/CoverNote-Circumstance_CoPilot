@@ -1,0 +1,6 @@
+Synthetic demo data. Fabricated example only.
+
+Page 1
+Alternate legal business name: Mosaic Arts & Works Ltd.
+Annual payroll: $168,000
+These values intentionally conflict with the synthetic application and require human review.

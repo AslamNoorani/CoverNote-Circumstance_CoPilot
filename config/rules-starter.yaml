@@ -1,0 +1,70 @@
+# Approved starter checks from Aslam's interview and research review on 2026-11-29.
+# Carrier-specific requirements remain unconfigured until supported by a source.
+rules:
+  - id: completed-application
+    name: Broker-confirmed application is present
+    applies_to:
+      carriers: all_configured
+      lines: all_configured
+    required_document: completed_application
+    applicability: base_submission_requirement
+    missing_item_class: core_requirement
+    outcome: needs_follow_up
+    source: approved_clarification_2026-11-29
+
+  - id: requested-loss-runs
+    name: Requested loss-run history is present
+    applies_to:
+      carriers: all_configured
+      lines: all_configured
+    required_document: loss_runs
+    applicability: when_prior_insurance_or_claims_history_exists_and_market_requests
+    default_coverage_years_when_requested: 5
+    alternative_without_prior_history:
+      requires_human_confirmation: true
+      value: no_prior_coverage_or_loss_history
+    missing_item_class: core_requirement
+    outcome: needs_follow_up
+    source: approved_clarification_2026-11-29
+
+  - id: property-schedule
+    name: Property schedule is present when applicable
+    applies_to:
+      carriers: all_configured
+      lines:
+        - property
+    required_document: property_schedule
+    applicability: multiple_property_locations_or_assets_or_requested_by_carrier
+    not_applicable_requires_human_reason: true
+    missing_item_class: core_requirement
+    outcome: needs_follow_up
+    source: approved_clarification_2026-11-29
+
+  - id: vehicle-schedule
+    name: Vehicle schedule is present when applicable
+    applies_to:
+      carriers: all_configured
+      lines:
+        - commercial_auto
+    required_document: vehicle_schedule
+    applicability: multiple_vehicles_or_requested_by_carrier
+    not_applicable_requires_human_reason: true
+    missing_item_class: core_requirement
+    outcome: needs_follow_up
+    source: approved_clarification_2026-11-29
+
+scoring_policy:
+  measure: satisfied_applicable_checks_over_total_applicable_checks
+  exclude_not_applicable_checks: true
+  not_applicable_requires_human_reason: true
+  needs_follow_up_when:
+    - required_item_missing
+    - material_conflict_unresolved
+  ready_with_warning_when:
+    - all_required_checks_pass
+    - advisory_or_conditional_gap_remains
+  minor_gap_status: ready_with_warning
+  serious_gap_status: needs_follow_up
+  numeric_point_deductions: none
+  every_result_must_explain_applicable_checks: true
+  model_may_invent_missing_facts: false

@@ -1,0 +1,38 @@
+{
+  "manifestVersion": 1,
+  "packId": "pack-missing-documents",
+  "displayName": "Fern & Finch Workshop",
+  "synthetic": true,
+  "line": "property",
+  "applicabilityAssumptions": {
+    "priorInsuranceOrClaimsHistoryExists": { "value": true, "rationale": "The synthetic application records prior coverage.", "sourceDocumentId": "app", "page": 2 },
+    "marketRequestsLossRuns": { "value": true, "rationale": "A synthetic market request asks for five years of loss runs.", "sourceDocumentId": "app", "page": 2 },
+    "propertyExposureCount": { "value": 2, "rationale": "Two locations are declared in the synthetic application.", "sourceDocumentId": "app", "page": 2 },
+    "propertyScheduleRequestedByCarrier": { "value": false, "rationale": "Two locations make the schedule applicable under the starter rule.", "sourceDocumentId": "app", "page": 2 },
+    "businessVehicleCount": { "value": null, "rationale": "Commercial Auto is not the selected line." },
+    "vehicleScheduleRequestedByCarrier": { "value": null, "rationale": "Commercial Auto is not the selected line." }
+  },
+  "sourceDocuments": [
+    { "id": "app", "fileName": "Application excerpt.txt", "path": "source/application.txt", "documentType": "completed_application", "sourcePage": 1 }
+  ],
+  "facts": [
+    { "fieldKey": "legal_business_name", "status": "confirmed", "values": [{ "value": "Fern & Finch Workshop Ltd.", "documentId": "app", "page": 1 }] },
+    { "fieldKey": "annual_payroll", "status": "confirmed", "values": [{ "value": "$96,500", "documentId": "app", "page": 1 }] }
+  ],
+  "evaluationInput": {
+    "line": "property",
+    "documents": [{ "id": "app", "type": "completed_application" }],
+    "conditions": { "priorInsuranceOrClaimsHistoryExists": true, "marketRequestsLossRuns": true, "propertyExposureCount": 2, "propertyScheduleRequestedByCarrier": false, "businessVehicleCount": null, "vehicleScheduleRequestedByCarrier": null }
+  },
+  "expectedEvaluation": {
+    "status": "needs_follow_up",
+    "satisfiedApplicableCount": 1,
+    "totalApplicableCount": 3,
+    "outcomes": [
+      { "ruleKey": "completed-application", "outcome": "satisfied", "reason": "Required document is present." },
+      { "ruleKey": "requested-loss-runs", "outcome": "missing", "reason": "Required document is missing: loss_runs." },
+      { "ruleKey": "property-schedule", "outcome": "missing", "reason": "Required document is missing: property_schedule." }
+    ],
+    "blockingReasons": []
+  }
+}
