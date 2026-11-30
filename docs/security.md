@@ -1,14 +1,30 @@
 # CoverNote & Circumstance Security Plan
 
-**Status:** Approved by Aslam on 2026-11-29 as a planning baseline; no production code is authorized by this document.  
-**Date:** 2026-11-29  
-**Planning basis:** Approved constitution, PRD, clarifications, architecture, data model, and API connections.
+**Status:** Slice 1 built and verified on synthetic data, November 30, 2026. This document records the security requirements and the Slice 1 implementation status, not only a plan.  
+**Date:** 2026-11-29, refreshed November 30, 2026  
+**Basis:** Approved constitution, PRD, clarifications, architecture, data model, and API connections, plus the Slice 1 code in `app/`.
 
 ## Purpose and Scope
 
-This plan defines the security requirements for the local-first Electron application and its future optional provider connections. Slice 1 uses synthetic data only; it has no live model calls, OAuth, inbox access, or message sending. A local demo is not evidence that real client data is ready for production.
+This document records the security requirements for the local-first Electron application and its future optional provider connections, and it states what Slice 1 actually implements. Slice 1 uses synthetic data only; it has no live model calls, OAuth, inbox access, or message sending. A local demo is not evidence that real client data is ready for production.
 
-Security controls listed here are requirements, not claims about implemented or tested code. A security audit is required before release and after changes to secrets, IPC, or storage. Findings must be fixed or explicitly recorded before release.
+Controls below are marked as implemented, partial, or planned, with the file that implements them where one exists. A security audit is still required before release and after changes to secrets, IPC, or storage. Findings must be fixed or explicitly recorded before release. No security audit is claimed in this repo. The audit is blocked, S1-13, and owner acceptance is pending, S1-14.
+
+## Slice 1 implementation status, November 30, 2026
+
+Verified locally on November 30, 2026, from the code in this repo and a local build. Typecheck and build pass, 56 unit tests pass, and the synthetic pack evaluation reports 3 of 3 packs passing.
+
+| Control | Slice 1 status | Where it lives |
+| --- | --- | --- |
+| Renderer isolation, `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, `webSecurity: true` | Implemented | `app/main/window-options.ts` |
+| Named preload methods only, through `contextBridge`, no raw `ipcRenderer`, `require`, filesystem, or database access in the renderer | Implemented | `app/preload/index.ts` |
+| Restrictive Content Security Policy, `default-src 'self'`, no remote code, no `object-src` | Implemented | `app/main/index.ts`, `electron.vite.config.ts` |
+| Local SQLite only, no network calls in the demo, Google and Outlook shown as disconnected | Implemented | `app/storage/database.ts`, renderer Settings screen |
+| Synthetic data only, no real client documents in code, tests, mockups, or screenshots | Implemented | `sample-data/`, `docs/assets/` |
+| Secrets in OS secure storage, `safeStorage` | Not implemented, and not needed in Slice 1, because Slice 1 holds no API keys or OAuth tokens. This is a requirement for Slice 2, when a broker-supplied key is added. Do not claim it is implemented today. | Planned, see Secrets section below |
+| Database and document files encrypted at rest | Not implemented. SQLite and document copies are not claimed to be encrypted at rest. See the encryption decision below. | Open decision, see below |
+| Security audit with the approved audit skill | Blocked, S1-13. The audit skill could not be installed on the review machine, and its full workflow requires a sandbox. No audit is claimed. | Blocked |
+| Owner acceptance | Pending Aslam acceptance, S1-14. | Pending |
 
 ## Security Objectives
 
@@ -120,17 +136,17 @@ The choice must be consistent with Aslam's threat model, agency requirements, an
 
 ## Verification Plan
 
-Before real-data use or release, tests and review must demonstrate:
+Before real-data use or release, tests and review must demonstrate. Items already verified in Slice 1 are marked as such. Items that need a live provider, a packaged build, or an audit are marked as not yet verified, and must not be described as done.
 
-- Renderer cannot access Node.js, arbitrary files, shell, raw IPC, or database APIs.
-- Main process rejects wrong senders, malformed/oversized payloads, path traversal, symlink escapes, unapproved navigation, and unexpected windows.
-- Dangerous/malformed documents, parser timeouts, OCR failure, disk-full, interrupted file copy, and database failure all produce recoverable, non-ready states.
-- Deletion retries recover from partial file removal and database failure across app restart; the UI never reports deletion complete while either store remains unresolved.
-- Packaged Slice 1 creates no persistent diagnostic log or support export; development logs contain only structured safe codes and no client content or secrets.
-- No secrets or client content appear in logs, renderer storage, database plaintext secret fields, source files, or test output.
-- `safeStorage` unavailable/failed paths never save plaintext; disconnect removes local credentials; token refresh/revocation errors require appropriate reconnect action.
-- OAuth tests cover cancellation, denied/reduced scope, state mismatch, invalid redirect, expired code, revoked token, admin policy, and provider outage using test doubles; no real account is required in CI.
-- Model adapters use synthetic fixtures for tests, validate output schema, enforce consent gates, preserve provenance, and never modify rules or send messages.
+- Renderer cannot access Node.js, arbitrary files, shell, raw IPC, or database APIs. Verified in Slice 1 by the window options and preload code above, and covered by `tests/security/window-options.test.ts`.
+- Main process rejects wrong senders, malformed/oversized payloads, path traversal, symlink escapes, unapproved navigation, and unexpected windows. Partially verified in Slice 1. The full adversarial set is a release gate, not a completed result.
+- Dangerous/malformed documents, parser timeouts, OCR failure, disk-full, interrupted file copy, and database failure all produce recoverable, non-ready states. Partially verified in Slice 1. Disk-full and interrupted-import recovery tests remain open, per the README Next Gate.
+- Deletion retries recover from partial file removal and database failure across app restart; the UI never reports deletion complete while either store remains unresolved. Implemented in Slice 1, with a retryable two-phase flow and a visible deletion-failed state.
+- Packaged Slice 1 creates no persistent diagnostic log or support export; development logs contain only structured safe codes and no client content or secrets. Implemented in Slice 1.
+- No secrets or client content appear in logs, renderer storage, database plaintext secret fields, source files, or test output. Verified in Slice 1 for the synthetic demo, because Slice 1 holds no secrets and no real client content. Re-check before any release that adds a key or a provider.
+- `safeStorage` unavailable/failed paths never save plaintext; disconnect removes local credentials; token refresh/revocation errors require appropriate reconnect action. Not yet verified, because no `safeStorage` code exists in Slice 1. This is a Slice 2 gate.
+- OAuth tests cover cancellation, denied/reduced scope, state mismatch, invalid redirect, expired code, revoked token, admin policy, and provider outage using test doubles; no real account is required in CI. Not yet verified, because no OAuth code exists in Slice 1. This is a Slice 2 gate.
+- Model adapters use synthetic fixtures for tests, validate output schema, enforce consent gates, preserve provenance, and never modify rules or send messages. Not yet verified, because no model adapter exists in Slice 1. This is a Slice 2 gate.
 - Full security review findings are recorded and resolved or tracked before release. The security-audit skill has not yet been run; it is a release gate, not a completed result.
 
 Detailed automated/manual cases belong in `test-strategy.md`. Implementation acceptance requires tests to pass and Aslam to see the evaluation results.
@@ -161,4 +177,4 @@ Detailed automated/manual cases belong in `test-strategy.md`. Implementation acc
 - [OpenAI API key safety guidance](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety)
 - [Google Gemini API key security guidance](https://aistudio.google.com/docs/api-key)
 
-This is a planning checklist, not a security certification or audit result.
+This is a security plan and a Slice 1 status record, not a security certification or audit result. No audit has been run, and no production use is authorised by this document.
